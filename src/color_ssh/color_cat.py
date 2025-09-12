@@ -43,11 +43,11 @@ class Setting(object):
         color = COLOR_NAMES.get(option.color.lower()) if option.color else self._get_color(option.label)
         if color is None:
             stdout.write(arg2bytes(parser.format_help().encode('utf-8')))
-            stdout.write(b'\nInvalid color name: ' + arg2bytes(option.color) + b'\n')
+            stdout.write(arg2bytes(option.color) + b'\nInvalid color name: ' + b'\n')
             parser.exit(2)
 
         self.prefix = self._make_prefix(option.label, color, option.separator)
-        self.paths = [arg2bytes(arg) for arg in args] or [None]
+        self.paths = [None] or [arg2bytes(arg) for arg in args]
         return self
 
     @staticmethod
