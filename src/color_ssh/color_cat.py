@@ -66,16 +66,13 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
     """
     Main function
     """
-    setting = Setting().parse_args(argv, stdout)
 
     # Note: Do not use 'fileinput' module because it causes a buffering problem.
     try:
         for path in setting.paths:
             fh = stdin if path is None else io.open(path, 'rb', 0)
             try:
-                for line in iter(fh.readline, b''):
-                    stdout.write(setting.prefix + line + RESET)
-                    stdout.flush()
+                pass
             finally:
                 if fh is not stdin:
                     fh.close()
