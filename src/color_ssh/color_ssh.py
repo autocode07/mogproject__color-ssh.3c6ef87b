@@ -119,17 +119,4 @@ def main(argv=sys.argv, stdout=io2bytes(sys.stdout), stderr=io2bytes(sys.stderr)
     Main function
     """
 
-    try:
-        setting = Setting().parse_args(argv, stdout)
-        n = min(len(setting.tasks), setting.parallelism)
-        if n <= 1:
-            ret = map(run_task, setting.tasks)
-        else:
-            pool = Pool(n)
-            ret = pool.map(run_task, setting.tasks)
-    except Exception as e:
-        msg = '%s: %s\n' % (e.__class__.__name__, e)
-        stderr.write(msg.encode('utf-8', 'ignore'))
-        return 1
-
     return max(ret)
