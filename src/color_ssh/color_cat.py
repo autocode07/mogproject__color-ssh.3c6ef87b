@@ -62,26 +62,44 @@ class Setting(object):
         return (INVERSE + color + arg2bytes(label) + RESET + arg2bytes(separator) + RESET if label else b'') + color
 
 
-def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), stderr=io2bytes(sys.stderr)):
+def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.
+    stdout), stderr=io2bytes(sys.stderr)):
     """
     Main function
     """
-    setting = Setting().parse_args(argv, stdout)
-
-    # Note: Do not use 'fileinput' module because it causes a buffering problem.
     try:
+        setting = Setting().parse_args(argv, stdout)
+        
         for path in setting.paths:
-            fh = stdin if path is None else io.open(path, 'rb', 0)
+            if path is None:
+                # Read from stdin
+                input_stream = stdin
+            else:
+                # Read from file
+                try:
+                    input_stream = open(path, 'rb')
+                except IOError as e:
+                    stderr.write(b'color-cat: ' + path + b': ' + arg2bytes(str(e)) + b'\n')
+                    continue
+            
             try:
-                for line in iter(fh.readline, b''):
-                    stdout.write(setting.prefix + line + RESET)
-                    stdout.flush()
+                for line in input_stream:
+                    # Remove trailing newline if present, we'll add it back
+                    if line.endswith(b'\n'):
+                        line = line[:-1]
+                    
+                    # Output the line with prefix
+                    stdout.write(setting.prefix + line + RESET + b'\n')
+                    
             finally:
-                if fh is not stdin:
-                    fh.close()
-
+                if path is not None:
+                    input_stream.close()
+                    
+    except SystemExit:
+        # Let optparse handle its own exits
+        raise
     except Exception as e:
-        stderr.write(('%s: %s\n' % (e.__class__.__name__, e)).encode('utf-8', 'ignore'))
+        stderr.write(b'color-cat: ' + arg2bytes(str(e)) + b'\n')
         return 1
-
+    
     return 0
