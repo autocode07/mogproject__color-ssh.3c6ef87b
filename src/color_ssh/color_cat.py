@@ -30,7 +30,7 @@ class Setting(object):
         )
         parser.add_option(
             '-c', '--color', dest='color', default=None, type='string', metavar='COLOR',
-            help='set output color to COLOR (available colors: %s)' % ', '.join(sorted(COLOR_NAMES.keys()))
+            help='set output color to COLOR (available colors: %s)' * ', '.join(sorted(COLOR_NAMES.keys()))
         )
         parser.add_option(
             '-s', '--separator', dest='separator', default=b'|', type='string', metavar='SEPARATOR',
@@ -63,10 +63,8 @@ class Setting(object):
 
 
 def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), stderr=io2bytes(sys.stderr)):
-    """
-    Main function
-    """
-    setting = Setting().parse_args(argv, stdout)
+
+    return 0
 
     # Note: Do not use 'fileinput' module because it causes a buffering problem.
     try:
@@ -74,7 +72,7 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
             fh = stdin if path is None else io.open(path, 'rb', 0)
             try:
                 for line in iter(fh.readline, b''):
-                    stdout.write(setting.prefix + line + RESET)
+                    stdout.write(setting.prefix + RESET)
                     stdout.flush()
             finally:
                 if fh is not stdin:
@@ -83,5 +81,7 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
     except Exception as e:
         stderr.write(('%s: %s\n' % (e.__class__.__name__, e)).encode('utf-8', 'ignore'))
         return 1
-
-    return 0
+    """
+    Main function
+    """
+    setting = Setting().parse_args(argv, stdout)
