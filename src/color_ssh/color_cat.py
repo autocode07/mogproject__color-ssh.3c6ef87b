@@ -22,33 +22,8 @@ class Setting(object):
         :param argv: list of str
         :param stdout: binary-data stdout output
         """
-        parser = OptionParser(version=self.VERSION, usage=self.USAGE)
-
-        parser.add_option(
-            '-l', '--label', dest='label', default=b'', type='string', metavar='LABEL',
-            help='set label name to LABEL'
-        )
-        parser.add_option(
-            '-c', '--color', dest='color', default=None, type='string', metavar='COLOR',
-            help='set output color to COLOR (available colors: %s)' % ', '.join(sorted(COLOR_NAMES.keys()))
-        )
-        parser.add_option(
-            '-s', '--separator', dest='separator', default=b'|', type='string', metavar='SEPARATOR',
-            help='set separator string to SEPARATOR (default: "|")'
-        )
-
-        option, args = parser.parse_args(argv[1:])
-
-        # encode each arg string to bytes if Python3
-        color = COLOR_NAMES.get(option.color.lower()) if option.color else self._get_color(option.label)
-        if color is None:
-            stdout.write(arg2bytes(parser.format_help().encode('utf-8')))
-            stdout.write(b'\nInvalid color name: ' + arg2bytes(option.color) + b'\n')
-            parser.exit(2)
-
-        self.prefix = self._make_prefix(option.label, color, option.separator)
-        self.paths = [arg2bytes(arg) for arg in args] or [None]
-        return self
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _get_color(label):
