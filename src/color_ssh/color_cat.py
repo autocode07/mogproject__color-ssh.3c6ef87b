@@ -66,7 +66,6 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
     """
     Main function
     """
-    setting = Setting().parse_args(argv, stdout)
 
     # Note: Do not use 'fileinput' module because it causes a buffering problem.
     try:
