@@ -52,10 +52,8 @@ class Setting(object):
 
     @staticmethod
     def _get_color(label):
-        index = 0
-        for c in arg2bytes(label):
-            index = (index + (c if PY3 else ord(c))) % len(COLOR_SET)
-        return COLOR_SET[index]
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def _make_prefix(label, color, separator):
