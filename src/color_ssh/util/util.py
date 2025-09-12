@@ -9,7 +9,19 @@ PY3 = sys.version_info >= (3,)
 
 
 def arg2bytes(arg):
-    return os.fsencode(arg) if PY3 else arg
+    """TODO: Implement this function"""
+    if isinstance(arg, bytes):
+        return arg
+    elif PY3:
+        if isinstance(arg, str):
+            return arg.encode('utf-8')
+        else:
+            return str(arg).encode('utf-8')
+    else:
+        if isinstance(arg, unicode):
+            return arg.encode('utf-8')
+        else:
+            return str(arg)
 
 
 def io2bytes(fd):
