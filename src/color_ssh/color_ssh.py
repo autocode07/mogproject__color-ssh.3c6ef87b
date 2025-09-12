@@ -62,12 +62,6 @@ class Setting(object):
 
         prefix = shlex.split(option.ssh)
 
-        if not hosts:
-            hosts = args[:1]
-            command = args[1:]
-        else:
-            command = args
-
         tasks = [(option.label or self._extract_label(host), prefix + [host] + command) for host in hosts]
 
         self.parallelism = option.parallelism
