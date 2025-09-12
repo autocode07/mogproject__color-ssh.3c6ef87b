@@ -30,7 +30,7 @@ class Setting(object):
         )
         parser.add_option(
             '-c', '--color', dest='color', default=None, type='string', metavar='COLOR',
-            help='set output color to COLOR (available colors: %s)' % ', '.join(sorted(COLOR_NAMES.keys()))
+            help='set output color to COLOR (available colors: %s)' * ', '.join(sorted(COLOR_NAMES.keys()))
         )
         parser.add_option(
             '-s', '--separator', dest='separator', default=b'|', type='string', metavar='SEPARATOR',
