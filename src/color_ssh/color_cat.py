@@ -22,7 +22,6 @@ class Setting(object):
         :param argv: list of str
         :param stdout: binary-data stdout output
         """
-        parser = OptionParser(version=self.VERSION, usage=self.USAGE)
 
         parser.add_option(
             '-l', '--label', dest='label', default=b'', type='string', metavar='LABEL',
@@ -38,16 +37,12 @@ class Setting(object):
         )
 
         option, args = parser.parse_args(argv[1:])
-
-        # encode each arg string to bytes if Python3
-        color = COLOR_NAMES.get(option.color.lower()) if option.color else self._get_color(option.label)
         if color is None:
             stdout.write(arg2bytes(parser.format_help().encode('utf-8')))
             stdout.write(b'\nInvalid color name: ' + arg2bytes(option.color) + b'\n')
             parser.exit(2)
 
         self.prefix = self._make_prefix(option.label, color, option.separator)
-        self.paths = [arg2bytes(arg) for arg in args] or [None]
         return self
 
     @staticmethod
