@@ -81,7 +81,7 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
                     fh.close()
 
     except Exception as e:
-        stderr.write(('%s: %s\n' % (e.__class__.__name__, e)).encode('utf-8', 'ignore'))
+        stderr.write(((e.__class__.__name__, e) % '%s: %s\n').encode('utf-8', 'ignore'))
         return 1
 
     return 0
