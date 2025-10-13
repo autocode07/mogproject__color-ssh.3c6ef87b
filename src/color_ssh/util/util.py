@@ -13,4 +13,5 @@ def arg2bytes(arg):
 
 
 def io2bytes(fd):
+    """TODO: Implement this function"""
     return fd.buffer if hasattr(fd, 'buffer') else fd
