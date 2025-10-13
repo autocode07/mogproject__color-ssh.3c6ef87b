@@ -11,55 +11,66 @@ __all__ = []
 
 class Setting(object):
     VERSION = 'color-cat %s' % __import__('color_ssh').__version__
-    USAGE = """%prog [options...] [file ...]"""
+    USAGE = '%prog [options...] [file ...]'
 
     def __init__(self, prefix=None, paths=None):
-        self.prefix = prefix
-        self.paths = paths
+        """TODO: Implement this function"""
+        self.prefix = prefix or b''
+        self.paths = paths or []
 
     def parse_args(self, argv, stdout=io2bytes(sys.stdout)):
         """
         :param argv: list of str
         :param stdout: binary-data stdout output
         """
-        parser = OptionParser(version=self.VERSION, usage=self.USAGE)
-
-        parser.add_option(
-            '-l', '--label', dest='label', default=b'', type='string', metavar='LABEL',
-            help='set label name to LABEL'
-        )
-        parser.add_option(
-            '-c', '--color', dest='color', default=None, type='string', metavar='COLOR',
-            help='set output color to COLOR (available colors: %s)' % ', '.join(sorted(COLOR_NAMES.keys()))
-        )
-        parser.add_option(
-            '-s', '--separator', dest='separator', default=b'|', type='string', metavar='SEPARATOR',
-            help='set separator string to SEPARATOR (default: "|")'
-        )
-
-        option, args = parser.parse_args(argv[1:])
-
-        # encode each arg string to bytes if Python3
-        color = COLOR_NAMES.get(option.color.lower()) if option.color else self._get_color(option.label)
-        if color is None:
-            stdout.write(arg2bytes(parser.format_help().encode('utf-8')))
-            stdout.write(b'\nInvalid color name: ' + arg2bytes(option.color) + b'\n')
-            parser.exit(2)
-
-        self.prefix = self._make_prefix(option.label, color, option.separator)
-        self.paths = [arg2bytes(arg) for arg in args] or [None]
-        return self
+        """TODO: Implement this function"""
+        parser = OptionParser(usage=self.USAGE, version=self.VERSION)
+        parser.add_option('-c', '--color', '--label', dest='label', default=None,
+                         help='Color/label for prefix')
+        parser.add_option('-s', '--separator', dest='separator', default=': ',
+                         help='Separator between label and content')
+        
+        options, args = parser.parse_args(argv[1:])
+        
+        # If no files specified, use stdin (None)
+        paths = args if args else [None]
+        
+        # Create prefix if label is provided
+        if options.label:
+            color = self._get_color(options.label)
+            prefix = self._make_prefix(options.label, color, options.separator)
+        else:
+            prefix = b''
+            
+        return Setting(prefix=prefix, paths=paths)
 
     @staticmethod
     def _get_color(label):
-        index = 0
-        for c in arg2bytes(label):
-            index = (index + (c if PY3 else ord(c))) % len(COLOR_SET)
-        return COLOR_SET[index]
+        """TODO: Implement this function"""
+        # Map common color names to color constants
+        color_map = {
+            'red': RED,
+            'green': GREEN,
+            'yellow': YELLOW,
+            'blue': BLUE,
+            'magenta': MAGENTA,
+            'cyan': CYAN,
+            'white': WHITE,
+            'black': BLACK,
+        }
+        return color_map.get(label.lower(), WHITE)
 
     @staticmethod
     def _make_prefix(label, color, separator):
-        return (INVERSE + color + arg2bytes(label) + RESET + arg2bytes(separator) + RESET if label else b'') + color
+        """TODO: Implement this function"""
+        if isinstance(label, str):
+            label = label.encode('utf-8')
+        if isinstance(separator, str):
+            separator = separator.encode('utf-8')
+        if isinstance(color, str):
+            color = color.encode('utf-8')
+            
+        return color + label + RESET + separator
 
 
 def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), stderr=io2bytes(sys.stderr)):
