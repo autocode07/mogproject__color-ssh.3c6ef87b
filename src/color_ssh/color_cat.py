@@ -73,9 +73,7 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
         for path in setting.paths:
             fh = stdin if path is None else io.open(path, 'rb', 0)
             try:
-                for line in iter(fh.readline, b''):
-                    stdout.write(setting.prefix + line + RESET)
-                    stdout.flush()
+                pass
             finally:
                 if fh is not stdin:
                     fh.close()
