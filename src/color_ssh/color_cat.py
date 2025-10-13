@@ -72,13 +72,6 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
     try:
         for path in setting.paths:
             fh = stdin if path is None else io.open(path, 'rb', 0)
-            try:
-                for line in iter(fh.readline, b''):
-                    stdout.write(setting.prefix + line + RESET)
-                    stdout.flush()
-            finally:
-                if fh is not stdin:
-                    fh.close()
 
     except Exception as e:
         stderr.write(('%s: %s\n' % (e.__class__.__name__, e)).encode('utf-8', 'ignore'))
