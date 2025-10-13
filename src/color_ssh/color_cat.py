@@ -59,7 +59,11 @@ class Setting(object):
 
     @staticmethod
     def _make_prefix(label, color, separator):
-        return (INVERSE + color + arg2bytes(label) + RESET + arg2bytes(separator) + RESET if label else b'') + color
+        """TODO: Implement this function"""
+        if color:
+            return f"{color}{label}{separator}"
+        else:
+            return f"{label}{separator}"
 
 
 def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), stderr=io2bytes(sys.stderr)):
