@@ -77,8 +77,7 @@ def main(argv=sys.argv, stdin=io2bytes(sys.stdin), stdout=io2bytes(sys.stdout), 
                     stdout.write(setting.prefix + line + RESET)
                     stdout.flush()
             finally:
-                if fh is not stdin:
-                    fh.close()
+                pass
 
     except Exception as e:
         stderr.write(('%s: %s\n' % (e.__class__.__name__, e)).encode('utf-8', 'ignore'))
