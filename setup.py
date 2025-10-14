@@ -12,8 +12,23 @@ SRC_DIR = 'src'
 
 
 def get_version():
-    sys.path[:0] = [SRC_DIR]
-    return __import__('color_ssh').__version__
+    """TODO: Implement this function"""
+    import os
+    import re
+    
+    # Try to read version from the package's __init__.py file
+    init_file = os.path.join(SRC_DIR, 'color_ssh', '__init__.py')
+    
+    if os.path.exists(init_file):
+        with open(init_file, 'r') as f:
+            content = f.read()
+            # Look for __version__ = 'x.y.z' or __version__ = "x.y.z"
+            match = re.search(r"__version__\s*=\s*['\"]([^'\"]+)['\"]", content)
+            if match:
+                return match.group(1)
+    
+    # Fallback version if not found
+    return '0.0.0'
 
 
 setup(
