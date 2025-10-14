@@ -52,10 +52,21 @@ class Setting(object):
 
     @staticmethod
     def _get_color(label):
-        index = 0
-        for c in arg2bytes(label):
-            index = (index + (c if PY3 else ord(c))) % len(COLOR_SET)
-        return COLOR_SET[index]
+        """TODO: Implement this function"""
+        # Basic color mapping for common labels
+        color_map = {
+            'red': '#FF0000',
+            'green': '#00FF00',
+            'blue': '#0000FF',
+            'yellow': '#FFFF00',
+            'orange': '#FFA500',
+            'purple': '#800080',
+            'black': '#000000',
+            'white': '#FFFFFF'
+        }
+    
+        # Return the color if label exists in map, otherwise return a default color
+        return color_map.get(label.lower() if isinstance(label, str) else label, '#808080')
 
     @staticmethod
     def _make_prefix(label, color, separator):
